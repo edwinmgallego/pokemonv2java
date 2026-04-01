@@ -1,0 +1,318 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+
+:root {
+  /* TCG Theme Palette */
+  --bg-dark: #09090b;
+  --bg-gradient: linear-gradient(135deg, #09090b 0%, #17171f 100%);
+  --ac-red: #ff3366;
+  --ac-blue: #00d2ff;
+  --ac-purple: #7b2cbf;
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  
+  /* Glassmorphism settings */
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-blur: 16px;
+  
+  /* Utilities */
+  --border-radius-lg: 16px;
+  --border-radius-md: 12px;
+  --border-radius-sm: 8px;
+  --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Outfit', sans-serif;
+}
+
+body {
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Background effects for modern aesthetic */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  z-index: 0;
+  opacity: 0.4;
+  pointer-events: none;
+}
+.bg-orb-1 {
+  width: 400px;
+  height: 400px;
+  background: var(--ac-red);
+  top: -100px;
+  left: -100px;
+}
+.bg-orb-2 {
+  width: 500px;
+  height: 500px;
+  background: var(--ac-blue);
+  bottom: -200px;
+  right: -100px;
+}
+
+/* Layout */
+.main-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  z-index: 1;
+}
+
+/* Glass Components */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius-lg);
+  padding: 2.5rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  transition: var(--transition);
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.7);
+}
+
+/* Typography */
+h1, h2, h3 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+
+.title-gradient {
+  background: linear-gradient(to right, var(--ac-blue), var(--ac-red));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+/* Forms & Inputs */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.glass-input {
+  width: 100%;
+  background: rgba(0,0,0,0.4);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  padding: 1rem;
+  border-radius: var(--border-radius-md);
+  outline: none;
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.glass-input:focus {
+  border-color: var(--ac-blue);
+  box-shadow: 0 0 0 2px rgba(0, 210, 255, 0.2);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 1rem 1.5rem;
+  border: none;
+  border-radius: var(--border-radius-md);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--ac-blue) 0%, var(--ac-purple) 100%);
+  color: white;
+  box-shadow: 0 4px 14px 0 rgba(0, 210, 255, 0.39);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 210, 255, 0.53);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--text-secondary);
+}
+
+.btn-ghost:hover {
+  color: var(--text-primary);
+  border-color: var(--text-primary);
+}
+
+/* Sci-Fi Camera HUD Styles */
+.scanner-container {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+.scanner-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.camera-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3/4; /* Aspect ratio vertical para móviles (fotos de cartas) */
+  background: black;
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  box-shadow: inset 0 0 20px rgba(0,0,0,1);
+}
+
+.live-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 0.3s;
+}
+
+.live-video.blur {
+  filter: blur(5px);
+}
+
+/* "HUD" Corners for targeting */
+.hud-corner {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--ac-blue);
+  z-index: 10;
+  opacity: 0.8;
+  border-radius: 4px;
+}
+
+.top-left {
+  top: 15px; left: 15px;
+  border-bottom: 0; border-right: 0;
+}
+.top-right {
+  top: 15px; right: 15px;
+  border-bottom: 0; border-left: 0;
+}
+.bottom-left {
+  bottom: 15px; left: 15px;
+  border-top: 0; border-right: 0;
+}
+.bottom-right {
+  bottom: 15px; right: 15px;
+  border-top: 0; border-left: 0;
+}
+
+/* Scanning Animation (Laser Line) */
+.laser-line {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background-color: var(--ac-red);
+  box-shadow: 0 0 10px 2px rgba(255, 51, 102, 0.6);
+  z-index: 15;
+  animation: scan 2s linear infinite;
+}
+
+@keyframes scan {
+  0% { top: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+.camera-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  background: rgba(0,0,0,0.6);
+  z-index: 20;
+}
+
+.success-box, .error-box {
+  background: rgba(20, 20, 20, 0.9);
+  border: 1px solid var(--glass-border);
+  padding: 1.5rem;
+  border-radius: var(--border-radius-md);
+  text-align: center;
+  width: 100%;
+}
+
+.success-box h4 {
+  color: var(--ac-blue);
+  margin-bottom: 0.5rem;
+}
+
+.error-box {
+  color: var(--ac-red);
+  border-color: rgba(255, 51, 102, 0.5);
+}
+
+.scanner-controls {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.scanner-instruction {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.pulse-text {
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
